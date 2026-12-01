@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "lunar-local-3-8-2-ow",
+  "appId": "lunar-client",
+  "appName": "Lunar Client",
+  "appVersion": "3.8.2-ow / game v2.23.26-2649",
+  "packVersion": "0.1.9",
+  "minimumPatcherVersion": "0.9.2",
+  "versionFile": "AppData/Local/Programs/Lunar Client/resources/app.asar",
+  "versionSha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
+  "author": "MrCool-888",
+  "source": "https://github.com/MrCool-888/patchwork-patches",
+  "patches": [
+    {
+      "id": "clean-game-promotions",
+      "name": "Remove in-game promotions",
+      "category": "Game",
+      "version": "0.1.1",
+      "status": "ready",
+      "description": "Hides the main-menu Store and Discover buttons, coin purchase button, news carousel, Medal cards, Gift Gauntlet prompts, video and Discord reward cards, countdown, Wrapped card, and partner radio widget. Hides the Locker shop link and cosmetic preview checkout links. Applies to the extracted game UI for build v2.23.26-2649. A game update or cache re-extraction can replace these files.",
+      "operations": [
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "b9(q.home,y=>{a(y.buttons)})",
+          "replacement": "b9(q.home,y=>{a(y.buttons.filter(w=>w.id!==\"settings.labels.store\"&&w.id!==\"gui.components.discover\"))})",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "i.jsxs(i.Fragment,{children:[i.jsx(HE1,{coins:W,onMouseDown:()=>{q.playClickSound(),q.home.theme.openStoreCoins()}}),i.jsx(mN1,{}),i.jsx(pO1,",
+          "replacement": "i.jsxs(i.Fragment,{children:[i.jsx(pO1,",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "i.jsxs(i.Fragment,{children:[e&&i.jsx(ZN1,{reward:e,onSuccess:u=>{o(u)}}),a&&i.jsx(IN1,{progress:r}),d&&i.jsx(qN1,{}),i.jsx(\"div\",{style:{zIndex:\"-1\",minWidth:0",
+          "replacement": "i.jsxs(i.Fragment,{children:[i.jsx(\"div\",{style:{zIndex:\"-1\",minWidth:0",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "(e==null?void 0:e.includes(\"blog\"))&&n.length>0&&!o&&i.jsx(EE1,{posts:n,duration:5})",
+          "replacement": "null",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "k.includes(V3.PROMOTION_TYPE_VIDEO)?i.jsx(ZW1,{uuid:o==null?void 0:o.uuid}):i.jsx(aN1,{showDiscordCta:v,uuid:o==null?void 0:o.uuid})",
+          "replacement": "null",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "(e==null?void 0:e.includes(\"radio\"))&&!o&&i.jsx(fO1,{title:t.currentSong,subtitle:\"Courtesy of Epidemic Sounds\",",
+          "replacement": "false&&i.jsx(fO1,{title:t.currentSong,subtitle:\"Courtesy of Epidemic Sounds\",",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "(h==null?void 0:h.includes(\"wrapped\"))&&i.jsx(jn,{title:d.year+\" Wrapped\",description:\"View your year on Lunar Client!\",",
+          "replacement": "false&&i.jsx(jn,{title:d.year+\" Wrapped\",description:\"View your year on Lunar Client!\",",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index.js",
+          "sha256": "5082ca6f8d1167e014c27bc4b7664388742d4aa91f17a65c40ea21c8cd97f81a",
+          "find": "showCountdown:M&&!!(a!=null&&a.includes(\"countdown\")),",
+          "replacement": "showCountdown:!1,",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/index5.js",
+          "sha256": "f6d527ab5101cd9d74154fa2d28b6b156ee8d1599722811f1437feb41ad30d96",
+          "find": "t.jsx(ri,{children:t.jsx(H,{icon:t.jsxs(\"svg\",{",
+          "replacement": "false&&t.jsx(ri,{children:t.jsx(H,{icon:t.jsxs(\"svg\",{",
+          "count": 1
+        },
+        {
+          "kind": "textReplace",
+          "file": ".lunarclient/ui/1138e5b8a83c45be566261a1e7a68e1a74edcc4d/static/cosmetic-preview-escape-menu.js",
+          "sha256": "2419fd1acd9a998f97e1b01bd159df0b78197470b0d7010edd96ce28cd5b5261",
+          "find": "showBackToStore:!0,showInstantCheckout:s!==void 0,showPreviewCosmetics:l",
+          "replacement": "showBackToStore:!1,showInstantCheckout:!1,showPreviewCosmetics:l",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
