@@ -4,7 +4,7 @@
   "appId": "lunar-client",
   "appName": "Lunar Client",
   "appVersion": "3.8.2-ow / game v2.23.26-2649",
-  "packVersion": "0.2.0",
+  "packVersion": "0.2.1",
   "minimumPatcherVersion": "0.9.2",
   "versionFile": "AppData/Local/Programs/Lunar Client/resources/app.asar",
   "versionSha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
@@ -15,9 +15,9 @@
       "id": "clean-launcher",
       "name": "Remove ads and promotions",
       "category": "Launcher",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "status": "ready",
-      "description": "Experimental: hides shared launcher/status-window ads, news, featured servers, carousel, marketing links, radio upsells and promotional inbox rows. Centers the Home launch card and Friends panel in a bounded two-column layout. Clears layout alerts including service announcements. Disables one Electron integrity fuse; this invalidates the executable signature and removes embedded ASAR validation. Tested on copies only; live launchpad and Mission Control coverage remains unverified.",
+      "description": "Experimental: hides launcher ads, video promotions, premium/price upsells, promotional notifications and external/promotion shelf entries. Navigation, servers, news and layout are left stock. Disables one Electron integrity fuse (invalidates the exe signature, removes embedded ASAR validation). Tested on copies only; live coverage unverified.",
       "operations": [
         {
           "kind": "binarySplice",
@@ -39,7 +39,7 @@
           "entry": "dist-electron/electron/main.js",
           "entrySha256": "87faab90d3bd4f1c746e328722d2a9445ffa22049010cbaf0be8084fbb394815",
           "find": "return{alert:hFe(e.alert),blogPosts:gFe(e.blogPosts,U9.getReadPosts()),serversCta:e.serversCta,servers:e.shelfServers,navItems:e.navItems,videoPromotion:e.videoPromotion,ads:e.ads,theme:`default`,carousel:e.carousel,announcements:e.announcements}",
-          "replacement": "return{alert:void 0,blogPosts:[],serversCta:void 0,servers:[],navItems:[],videoPromotion:void 0,ads:[],theme:`default`,carousel:[],announcements:[]}",
+          "replacement": "return{alert:hFe(e.alert),blogPosts:gFe(e.blogPosts,U9.getReadPosts()),serversCta:e.serversCta,servers:e.shelfServers,navItems:e.navItems,videoPromotion:void 0,ads:[],theme:`default`,carousel:e.carousel,announcements:e.announcements}",
           "count": 1
         },
         {
@@ -78,16 +78,6 @@
           "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
           "entry": "dist/assets/main.js",
           "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
-          "find": "qm=()=>{let{t:e}=j(),t=O(e=>e.metadata.layoutMetadataLoaded)",
-          "replacement": "qm=()=>{return null;let{t:e}=j(),t=O(e=>e.metadata.layoutMetadataLoaded)",
-          "count": 1
-        },
-        {
-          "kind": "asarTextReplace",
-          "file": "AppData/Local/Programs/Lunar Client/resources/app.asar",
-          "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
-          "entry": "dist/assets/main.js",
-          "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
           "find": "_b=()=>{let{t:e}=j(),t=O(e=>e.styngr.price)",
           "replacement": "_b=()=>{return null;let{t:e}=j(),t=O(e=>e.styngr.price)",
           "count": 1
@@ -100,16 +90,6 @@
           "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
           "find": "videoPromotion:r,promotionEligible:a,t:e}),[e,n,r,t,i,a]",
           "replacement": "videoPromotion:r,promotionEligible:a,t:e}).filter(e=>e.type!==`external`&&e.type!==`promotion`),[e,n,r,t,i,a]",
-          "count": 1
-        },
-        {
-          "kind": "asarTextReplace",
-          "file": "AppData/Local/Programs/Lunar Client/resources/app.asar",
-          "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
-          "entry": "dist/assets/servers2.js",
-          "entrySha256": "895fdfb6647ae4471bd684a359018530f7df89c26c3c781b86bbce71c95e2c6e",
-          "find": "De=()=>{let{t:e}=b(),[t,n]=(0,Q.useState)(!1)",
-          "replacement": "De=()=>{return null;let{t:e}=b(),[t,n]=(0,Q.useState)(!1)",
           "count": 1
         },
         {
@@ -130,36 +110,6 @@
           "entrySha256": "3852a7f7ab81b67eacf68e30052288df640cdc4356d6e2ad1f7158bb085f4820",
           "find": "Kr=({notification:e})=>{let t=Ur[e.type];",
           "replacement": "Kr=({notification:e})=>{if(e.type===K.Notification_NotificationType.NOTIFICATION_TYPE_PROMOTION)return null;let t=Ur[e.type];",
-          "count": 1
-        },
-        {
-          "kind": "asarTextReplace",
-          "file": "AppData/Local/Programs/Lunar Client/resources/app.asar",
-          "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
-          "entry": "dist/assets/main.js",
-          "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
-          "find": "children:(0,X.jsxs)(Xs,{children:[(0,X.jsxs)(Qo,{children:[",
-          "replacement": "children:(0,X.jsxs)(Xs,{style:{gridTemplateColumns:`minmax(0, 1fr) minmax(240px, 28%)`,alignItems:`center`,gap:`24px`,maxWidth:`1200px`,marginInline:`auto`},children:[(0,X.jsxs)(Qo,{style:{gridColumn:`auto`,height:`auto`,marginRight:0},children:[",
-          "count": 1
-        },
-        {
-          "kind": "asarTextReplace",
-          "file": "AppData/Local/Programs/Lunar Client/resources/app.asar",
-          "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
-          "entry": "dist/assets/main.js",
-          "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
-          "find": "(0,X.jsxs)(F,{css:{\"&&::-webkit-scrollbar\":{display:`none`}},display:`flex`,flexDirection:`column`,flexShrink:0,gridColumn:`span 2`,height:`100%`,minHeight:`0`,",
-          "replacement": "(0,X.jsxs)(F,{style:{gridColumn:`auto`,height:`min(400px, calc(100vh - 140px))`,width:`100%`},css:{\"&&::-webkit-scrollbar\":{display:`none`}},display:`flex`,flexDirection:`column`,flexShrink:0,gridColumn:`span 2`,height:`100%`,minHeight:`0`,",
-          "count": 1
-        },
-        {
-          "kind": "asarTextReplace",
-          "file": "AppData/Local/Programs/Lunar Client/resources/app.asar",
-          "sha256": "e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f",
-          "entry": "dist/assets/main.js",
-          "entrySha256": "a1234637b1b89e12ca1e2b8665943def4a2fa9862ed8d78c28f3fea73ef1bd9d",
-          "find": "pm,{full:t===!1,",
-          "replacement": "pm,{full:!1,",
           "count": 1
         },
         {
