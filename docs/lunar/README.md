@@ -1,5 +1,23 @@
 # Lunar Client Patchwork prerelease
 
+## Launcher 3.8.2-ow — pack 0.2.0
+
+This release provides importable `.patchwork.json` files for Windows launcher **3.8.2-ow** and multiver game build **v2.23.26-2649**. Pack **0.2.0** requires **Patchwork 1.1.1** and includes five patches:
+
+- **Remove ads and promotions** (`clean-launcher`, 0.1.3) — fuses the Electron launcher archive, then clears layout ads, news, featured servers, marketing links, video promotions, carousel, alerts and announcements; hides Apex Hosting, sidebar external/promotional items, radio upsells and inbox promotion rows. One executable fuse byte changes to disable ASAR integrity validation.
+- **Local cosmetics** (`local-cosmetics`, 0.1.3) — lets the local cloth cloak option be edited without changing global account flags.
+- **Disable automatic updates** (`disable-auto-updates`, 0.1.1) — blocks automatic launcher checks; manual Check for updates remains available. Restore before using it to update the launcher.
+- **Faster bootstrap download fallback** (`bootstrap-download-fallback`, 0.1.2) — remembers connection timeouts per origin for the rest of the JVM.
+- **Remove in-game promotions** (`clean-game-promotions`, 0.1.1) — hides the main-menu Store/Discover buttons, coin purchase, news carousel, Medal/Gift Gauntlet cards, seasonal promotions, Locker shop link and cosmetic preview checkout links.
+
+Import the JSON asset in Patchwork and select your Windows user folder (`%USERPROFILE%`). Preview, review the file list, then apply. Use **History & restore** to restore any original file; restore before updating Lunar, since a new game build needs a rebuilt pack.
+
+End-to-end validation passed on copies: deterministic JAR output, partial-write rollback, direct pack upgrade, updater/startup/promotions deselection and reselection, full apply and exact byte-for-byte restore of every original file, exactly one executable fuse byte changed, all patched JS entries pass syntax checks, and the cloth menu delta (six changed bytes, duplicate application rejected) verified. The stock game reached the 26.3 main menu. Patched in-game rendering awaits a live test.
+
+See `work/release-notes.md` in this release for full details.
+
+---
+
 This release provides actual importable `.patchwork.json` files for inspected Windows launchers **3.7.17-ow** and **3.7.24-ow**, multiver game commit **29a43e6**, and in-game UI bundle **b6d39b2**. Pack **0.1.6** requires **Patchwork 0.9.2** and improves optional **Faster bootstrap download fallback** for repeated repository connection timeouts during Minecraft 26.3 startup. The other four patch definitions are identical to 0.1.5. The user reported that 0.1.5's in-game promotion cleanup worked. See the [new startup validation report](https://github.com/MrCool-888/patchwork-patches/blob/lunar-client-0.1.6/docs/lunar/STARTUP-BATCH-VALIDATION.md) for controlled measurements, live launch results and limits.
 
 ## Recover from the 0.1.0 launch failure

@@ -4,13 +4,12 @@ import difflib
 import hashlib
 import struct
 
-GENESIS_SHA256 = '40797ad1d1449ffff7c6e7342b79a3edc8d08517505dc2d57ce9d97e0669389c'
-GENESIS_SHA1 = 'ea2f19ae5fcb3941df77637b184a1ff02157d6b1'
+GENESIS_SHA256 = '4162e271d4d405df233f50b6f10da2e5293e6aa544b70df430e98e490ecea3a2'
+GENESIS_SHA1 = '499f5e99b30bce484732b76798b8c680f62151ba'
 PATCHED_GENESIS_SHA1 = '12ec07a090a9d071363d1884a958682cd00c7d91'
 ORIGIN_HELPER = 'local/lunar/BootstrapDownloads'
-HTTP_ENTRY = ('com/moonsworth/lunar/ICCRRCCIOOIRICIHHCIOROHHROOHHR/'
-              'RCHICCCIHRCRCHCIRRIIRRHICORHHO/OOIOHHHCIICRRRCICOIIIRRRICOCIC.class')
-HTTP_SHA256 = '2a632ea44b11be790f80d530a3e31828dcff2cf97dbf05e2cfbed35db8bf4cdc'
+HTTP_ENTRY = 'com/moonsworth/lunar/g/f/e.class'
+HTTP_SHA256 = '68e30b08c82259bf44c7d6247801e41fb0223c8de64f12dfb466720920fe06c9'
 
 
 def patch_http(data, class_file):
@@ -55,13 +54,16 @@ def patch_http(data, class_file):
                 cf.tail[offset:offset + size] = code.replace(call, b'\xb8' + struct.pack('>H', send_ref))
                 found.add('retries')
             elif name == '<clinit>':
-                if code.hex() != '140037b80059b3003bb2003bb3003ab80052b2003bb9005f0200b8005bb900600200b2003cb900610200b9005e0100b30039b1':
+                # ldc2_w long, Duration.ofMillis, putstatic connect; ...; getstatic connect, putstatic request
+                if (len(code) < 28 or code[0] != 0x14 or code[3] != 0xb8 or code[6] != 0xb3
+                        or code[9] != 0xb2 or code[10:12] != code[7:9] or code[12] != 0xb3):
                     raise ValueError('Unsupported HTTP client initialization')
+                connect, request = code[7:9], code[13:15]
                 long_index = len(cf.cp)
                 cf.cp.extend([b'\x05' + struct.pack('>q', 15000), None])
-                # Request timeout remains 180s; only opening a connection is limited to 15s.
-                code = (code[:6] + b'\xb3\x00\x3a' + b'\x14' + struct.pack('>H', long_index)
-                        + b'\xb8\x00\x59\xb3\x00\x3b' + code[15:])
+                # Request timeout keeps the original 180s; only opening a connection is limited to 15s.
+                code = (code[:6] + b'\xb3' + request + b'\x14' + struct.pack('>H', long_index)
+                        + b'\xb8' + code[4:6] + b'\xb3' + connect + code[15:])
                 clinit = (code, stack, locals_count)
                 found.add('connect')
     if found != {'retries', 'connect'}:
