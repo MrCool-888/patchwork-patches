@@ -13,16 +13,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {
-    'app.asar': 'cc33e5054e13a68b980d1496116c74e7b89d38cbcd18b6ea27c3d392609065c4',
-    'lunar.jar': 'f4a6a62df2d548906f272d2d0dc906b6caae6f3592f9e2dae918783324bf3cca',
+    'app.asar': 'e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f',
+    'lunar.jar': '195b3b91877da00bbc61a220a3b924aaf6e75d90e0bc768fd96d2e6ae945569c',
 }
-COSMETIC_MANAGER = ('com/moonsworth/lunar/client/IHCHHIIIHROCIROHROCHRCIROHOICH/'
-                    'IHIRRHORRRRHICCOHOHORCHIHHHIOO/OOIOHHHCIICRRRCICOIIIRRRICOCIC.class')
-COSMETIC_PUSH_METHOD = 'CIOIIHIROORCOCIHHRHCROOHHCHOOO'
-CLOTH_MENU = ('com/moonsworth/lunar/client/CIRIIHCCROCIOIRORIOIOCHHIIHRCC/'
-              'CICOHIIRRHHIIHRROHOICOCRHHHHOO/ROHIOOCICRORHRCIHHHHHHRICCCRRC/'
-              'CRRHRIRIHOHRHRCCHRCOICHOOIHOIC/ORCOIHCCICICIHRCCCCHHHRICHHICI.class')
-ORIGINAL_GAME_SHA1 = '3a30454c0e076f6feee2246c5969d006414f4307'
+COSMETIC_MANAGER = 'com/moonsworth/lunar/client/u/h/i.class'
+COSMETIC_PUSH_METHOD = 'bOe'
+CLOTH_MENU = 'com/moonsworth/lunar/client/ui/osr/g/a/e.class'
+CLOTH_CHECK = ('com/moonsworth/lunar/client/u/h/v', 'wd', '()Z')
+ORIGINAL_GAME_SHA1 = '78e9b11a1463e23f461ff4f4b73a96f63f80b73a'
 HELPER = 'local/lunar/LocalCosmetics'
 CALLBACK = 'Lcom/google/protobuf/RpcCallback;'
 
@@ -249,19 +247,20 @@ def patch_stub(data, badge=False):
 def patch_cloth_menu(data):
     """Allow only the cloak option's two local checks; preserve code sizes/stack maps."""
     cf = ClassFile(data)
+    owner, check, check_descriptor = CLOTH_CHECK
     refs = []
     for i, entry in enumerate(cf.cp):
         if entry and entry[0] == 10:
-            _, nt = struct.unpack_from('>HH', entry, 1)
+            owner_index, nt = struct.unpack_from('>HH', entry, 1)
             n, d = struct.unpack_from('>HH', cf.cp[nt], 1)
-            if cf.utf(n) == 'CRHRRORHHOCOCHHOHIRIIHOIHIIIOI' and cf.utf(d) == '()Z':
+            if (cf.utf(struct.unpack_from('>H', cf.cp[owner_index], 1)[0]),
+                    cf.utf(n), cf.utf(d)) == (owner, check, check_descriptor):
                 refs.append(i)
     if len(refs) != 1: raise ValueError('Unsupported cloth cloak check')
     pattern = b'\xb6' + struct.pack('>H', refs[0])
     methods = {
-        ('CRRHRIRIHOHRHRCCHRCOICHOOIHOIC', '(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;'),
-        ('ROICRHIOIOCHHICCROCHHCRIORRIRH', '(Lcom/moonsworth/lunar/client/HIRCHOCCIROORHOHOOHOIOHOOIHRCR/'
-         'CICOHIIRRHHIIHRROHOICOCRHHHHOO/RCHICCCIHRCRCHCIRRIIRRHICORHHO;)Ljava/lang/String;'),
+        ('a', '(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;'),
+        ('r', '(Lcom/moonsworth/lunar/client/v/b/d;)Ljava/lang/String;'),
     }
     edits = []
     tail_start = len(data) - len(cf.tail)
