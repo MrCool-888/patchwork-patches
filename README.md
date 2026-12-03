@@ -8,7 +8,6 @@ Project-authored source, documentation, and patch definitions are licensed under
 
 This repository includes packs for:
 
-- **Lunar Client** — launcher cleanup, local cosmetics, startup improvements, and promotion removal. See the [Lunar guide](docs/lunar/README.md) for supported builds and limitations.
 - **Blitz** — desktop cleanup and compact window options. See the [Blitz guide](docs/blitz/README.md) for supported versions and restore instructions.
 - **Proton VPN** — optional interface and client behavior patches for Windows 5.1.8, 5.1.9, and 5.1.10. See the [Proton guide](docs/proton/README.md) and [5.1.10 validation](docs/proton/5.1.10-VALIDATION.md).
 
