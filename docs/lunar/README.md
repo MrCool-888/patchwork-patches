@@ -1,18 +1,18 @@
 # Lunar Client Patchwork prerelease
 
-## Launcher 3.8.2-ow — pack 0.2.0
+## Launcher 3.8.2-ow — pack 0.2.2
 
-This release provides importable `.patchwork.json` files for Windows launcher **3.8.2-ow** and multiver game build **v2.23.26-2649**. Pack **0.2.0** requires **Patchwork 1.1.1** and includes five patches:
+This release provides importable `.patchwork.json` files for Windows launcher **3.8.2-ow** and multiver game build **v2.23.26-2649**, built against Lunar's 2026-12-01 game files. Pack **0.2.2** requires **Patchwork 1.1.1** and includes five patches:
 
-- **Remove ads and promotions** (`clean-launcher`, 0.1.3) — fuses the Electron launcher archive, then clears layout ads, news, featured servers, marketing links, video promotions, carousel, alerts and announcements; hides Apex Hosting, sidebar external/promotional items, radio upsells and inbox promotion rows. One executable fuse byte changes to disable ASAR integrity validation.
-- **Local cosmetics** (`local-cosmetics`, 0.1.3) — lets the local cloth cloak option be edited without changing global account flags.
+- **Remove ads and promotions** (`clean-launcher`, 0.1.5) — selling-only cleanup: fuses the Electron launcher archive, then hides the video promotion and ad slots, premium banner, promotional inbox notifications, Styngr price link and external/promotion home feed entries. Navigation, server list, news, carousel, announcements and the normal Home layout stay stock. One executable fuse byte changes to disable ASAR integrity validation.
+- **Local cosmetics** (`local-cosmetics`, 0.1.4) — lets the local cloth cloak option be edited without changing global account flags. Works on all Minecraft versions, including 1.8.9, and leaves the R-shift cosmetic menu intact. This re-port replaces 0.2.1, which broke 1.8.9 startup by reusing the previous game build's patched JAR.
 - **Disable automatic updates** (`disable-auto-updates`, 0.1.1) — blocks automatic launcher checks; manual Check for updates remains available. Restore before using it to update the launcher.
-- **Faster bootstrap download fallback** (`bootstrap-download-fallback`, 0.1.2) — remembers connection timeouts per origin for the rest of the JVM.
-- **Remove in-game promotions** (`clean-game-promotions`, 0.1.1) — hides the main-menu Store/Discover buttons, coin purchase, news carousel, Medal/Gift Gauntlet cards, seasonal promotions, Locker shop link and cosmetic preview checkout links.
+- **Faster bootstrap download fallback** (`bootstrap-download-fallback`, 0.1.3) — remembers connection timeouts per origin for the rest of the JVM.
+- **Remove in-game promotions** (`clean-game-promotions`, 0.1.2) — hides the main-menu Store/Discover buttons, coin purchase, news carousel, Medal/Gift Gauntlet cards, seasonal promotions, Locker shop link and cosmetic preview checkout links.
 
 Import the JSON asset in Patchwork and select your Windows user folder (`%USERPROFILE%`). Preview, review the file list, then apply. Use **History & restore** to restore any original file; restore before updating Lunar, since a new game build needs a rebuilt pack.
 
-End-to-end validation passed on copies: deterministic JAR output, partial-write rollback, direct pack upgrade, updater/startup/promotions deselection and reselection, full apply and exact byte-for-byte restore of every original file, exactly one executable fuse byte changed, all patched JS entries pass syntax checks, and the cloth menu delta (six changed bytes, duplicate application rejected) verified. The stock game reached the 26.3 main menu. Patched in-game rendering awaits a live test.
+End-to-end validation passed on copies: deterministic JAR output, partial-write rollback, direct pack upgrade, updater/startup/promotions deselection and reselection, full apply and exact byte-for-byte restore of every original file, exactly one executable fuse byte changed, all patched JS entries pass syntax checks, the patched UI contains only the intended replacements, the cloth menu delta (six changed bytes, duplicate application rejected) verified, and `LocalCosmeticsTest` passed against the patched JAR. A live 1.8.9 and R-shift menu check on this build is still requested.
 
 See `work/release-notes.md` in this release for full details.
 

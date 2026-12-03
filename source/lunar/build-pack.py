@@ -131,26 +131,18 @@ elif args.version=='3.7.24-ow':
     ]
 else:
     layout='return{alert:hFe(e.alert),blogPosts:gFe(e.blogPosts,U9.getReadPosts()),serversCta:e.serversCta,servers:e.shelfServers,navItems:e.navItems,videoPromotion:e.videoPromotion,ads:e.ads,theme:`default`,carousel:e.carousel,announcements:e.announcements}'
+    # Selling-only: leave nav, servers, news, carousel and announcements stock.
     pairs=[
-      (layout,'return{alert:void 0,blogPosts:[],serversCta:void 0,servers:[],navItems:[],videoPromotion:void 0,ads:[],theme:`default`,carousel:[],announcements:[]}'),
+      (layout,'return{alert:hFe(e.alert),blogPosts:gFe(e.blogPosts,U9.getReadPosts()),serversCta:e.serversCta,servers:e.shelfServers,navItems:e.navItems,videoPromotion:void 0,ads:[],theme:`default`,carousel:e.carousel,announcements:e.announcements}'),
       ('Qt=e=>{let t=Xt(),n=f(e=>e.metadata.ads)','Qt=e=>{return false;let t=Xt(),n=f(e=>e.metadata.ads)'),
       ('en=e=>{let t=f(e=>e.metadata.ads)','en=e=>{return null;let t=f(e=>e.metadata.ads)'),
       ('onHighImpactRemoved:c})=>{let[l,u]','onHighImpactRemoved:c})=>{return null;let[l,u]'),
-      ('qm=()=>{let{t:e}=j(),t=O(e=>e.metadata.layoutMetadataLoaded)','qm=()=>{return null;let{t:e}=j(),t=O(e=>e.metadata.layoutMetadataLoaded)'),
       ('_b=()=>{let{t:e}=j(),t=O(e=>e.styngr.price)','_b=()=>{return null;let{t:e}=j(),t=O(e=>e.styngr.price)'),
       ('videoPromotion:r,promotionEligible:a,t:e}),[e,n,r,t,i,a]','videoPromotion:r,promotionEligible:a,t:e}).filter(e=>e.type!==`external`&&e.type!==`promotion`),[e,n,r,t,i,a]'),
-      ('De=()=>{let{t:e}=b(),[t,n]=(0,Q.useState)(!1)','De=()=>{return null;let{t:e}=b(),[t,n]=(0,Q.useState)(!1)'),
       ('ts=e=>{let{t}=x();return(0,U.jsxs)(Yo,{onClick:e.onPremiumClick','ts=e=>{return null;let{t}=x();return(0,U.jsxs)(Yo,{onClick:e.onPremiumClick'),
       ('Kr=({notification:e})=>{let t=Ur[e.type];','Kr=({notification:e})=>{if(e.type===K.Notification_NotificationType.NOTIFICATION_TYPE_PROMOTION)return null;let t=Ur[e.type];')
     ]
-# Scope the compact layout to Home; shared grid components serve other pages.
-if args.version=='3.8.2-ow':
-    pairs += [
-      ('children:(0,X.jsxs)(Xs,{children:[(0,X.jsxs)(Qo,{children:[','children:(0,X.jsxs)(Xs,{style:{gridTemplateColumns:`minmax(0, 1fr) minmax(240px, 28%)`,alignItems:`center`,gap:`24px`,maxWidth:`1200px`,marginInline:`auto`},children:[(0,X.jsxs)(Qo,{style:{gridColumn:`auto`,height:`auto`,marginRight:0},children:['),
-      ('(0,X.jsxs)(F,{css:{"&&::-webkit-scrollbar":{display:`none`}},display:`flex`,flexDirection:`column`,flexShrink:0,gridColumn:`span 2`,height:`100%`,minHeight:`0`,','(0,X.jsxs)(F,{style:{gridColumn:`auto`,height:`min(400px, calc(100vh - 140px))`,width:`100%`},css:{"&&::-webkit-scrollbar":{display:`none`}},display:`flex`,flexDirection:`column`,flexShrink:0,gridColumn:`span 2`,height:`100%`,minHeight:`0`,'),
-      ('pm,{full:t===!1,','pm,{full:!1,')
-    ]
-else:
+if args.version!='3.8.2-ow':
     home_js, home_left, home_friends = ('B', 'su', 'UR') if args.version == '3.7.17-ow' else ('H', 'pu', 'YV')
     home_root = 'P' if args.version == '3.7.17-ow' else 'L'
     home_grid = 'children:(0,'+home_js+'.jsxs)(Ul,{children:[(0,'+home_js+'.jsxs)('+home_left+',{children:['
@@ -214,19 +206,44 @@ else:
     assert entries[name].decode('utf-8').count(verify_prefix)==1
     startup_ops.append(dict(kind='asarTextReplace',file=asar_file,sha256=lunar.sha(asar_data),entry=name,entrySha256=lunar.sha(entries[name]),find=verify_prefix,replacement=verify_guard,count=1))
 promotion_ops=[]
-if args.version!='3.8.2-ow':
+if args.version=='3.8.2-ow':
+    ui_version='b7f7c0f5e778a58395ed2ba1c298b996b3e3b446'
+    ui_dir='.lunarclient/ui/'+ui_version+'/static/'
+    index_sha='14597a67015dafa82e6985681e651e00f39080dabde1d346dc279a16cec0de01'
+    index_data=(args.original_dir/'index.js').read_bytes()
+    assert lunar.sha(index_data)==index_sha
+    promotion_pairs=[
+      ('b9(q.home,y=>{a(y.buttons)})','b9(q.home,y=>{a(y.buttons.filter(w=>w.id!=="settings.labels.store"&&w.id!=="gui.components.discover"))})'),
+      ('i.jsxs(i.Fragment,{children:[i.jsx(HE1,{coins:W,onMouseDown:()=>{q.playClickSound(),q.home.theme.openStoreCoins()}}),i.jsx(mN1,{}),i.jsx(pO1,','i.jsxs(i.Fragment,{children:[i.jsx(pO1,'),
+      ('i.jsxs(i.Fragment,{children:[e&&i.jsx(ZN1,{reward:e,onSuccess:u=>{o(u)}}),a&&i.jsx(IN1,{progress:r}),d&&i.jsx(qN1,{}),i.jsx("div",{style:{zIndex:"-1",minWidth:0','i.jsxs(i.Fragment,{children:[i.jsx("div",{style:{zIndex:"-1",minWidth:0'),
+      ('(e==null?void 0:e.includes("blog"))&&n.length>0&&!o&&i.jsx(EE1,{posts:n,duration:5})','null'),
+      ('k.includes(V3.PROMOTION_TYPE_VIDEO)?i.jsx(ZW1,{uuid:o==null?void 0:o.uuid}):i.jsx(aN1,{showDiscordCta:v,uuid:o==null?void 0:o.uuid})','null'),
+      ('(e==null?void 0:e.includes("radio"))&&!o&&i.jsx(fO1,{title:t.currentSong,subtitle:"Courtesy of Epidemic Sounds",','false&&i.jsx(fO1,{title:t.currentSong,subtitle:"Courtesy of Epidemic Sounds",'),
+      ('(h==null?void 0:h.includes("wrapped"))&&i.jsx(jn,{title:d.year+" Wrapped",description:"View your year on Lunar Client!",','false&&i.jsx(jn,{title:d.year+" Wrapped",description:"View your year on Lunar Client!",'),
+      ('showCountdown:M&&!!(a!=null&&a.includes("countdown")),','showCountdown:!1,'),
+    ]
+    text=index_data.decode('utf-8')
+    for old,new in promotion_pairs:
+        assert text.count(old)==1,old
+        text=text.replace(old,new)
+    promotion_ops=[dict(kind='textReplace',file=ui_dir+'index.js',sha256=index_sha,find=old,replacement=new,count=1) for old,new in promotion_pairs]
+    promotion_ops.append(dict(kind='textReplace',file=ui_dir+'index5.js',sha256='f6d527ab5101cd9d74154fa2d28b6b156ee8d1599722811f1437feb41ad30d96',find='t.jsx(ri,{children:t.jsx(H,{icon:t.jsxs("svg",{',replacement='false&&t.jsx(ri,{children:t.jsx(H,{icon:t.jsxs("svg",{',count=1))
+    promotion_ops.append(dict(kind='textReplace',file=ui_dir+'cosmetic-preview-escape-menu.js',sha256='2419fd1acd9a998f97e1b01bd159df0b78197470b0d7010edd96ce28cd5b5261',find='showBackToStore:!0,showInstantCheckout:s!==void 0,showPreviewCosmetics:l',replacement='showBackToStore:!1,showInstantCheckout:!1,showPreviewCosmetics:l',count=1))
+else:
     promotions_spec=importlib.util.spec_from_file_location('promotions',root/'patch_promotions.py')
     promotions=importlib.util.module_from_spec(promotions_spec); promotions_spec.loader.exec_module(promotions)
     ui_data=(args.original_dir/'index.js').read_bytes()
     promotions.patch_ui(ui_data)
     promotion_ops=[dict(kind='textReplace',file=promotions.UI_FILE,sha256=promotions.UI_SHA256,find=old,replacement=new,count=1) for old,new in promotions.REPLACEMENTS]
-versions={'clean-launcher':'0.1.2','local-cosmetics':'0.1.2','disable-auto-updates':'0.1.0','bootstrap-download-fallback':'0.1.1'}
+versions={'clean-launcher':'0.1.2','local-cosmetics':'0.1.2','disable-auto-updates':'0.1.0','bootstrap-download-fallback':'0.1.1','clean-game-promotions':'0.1.0'}
 if args.version=='3.8.2-ow':
-    versions={'clean-launcher':'0.1.3','local-cosmetics':'0.1.3','disable-auto-updates':'0.1.1','bootstrap-download-fallback':'0.1.2'}
+    versions={'clean-launcher':'0.1.5','local-cosmetics':'0.1.4','disable-auto-updates':'0.1.1','bootstrap-download-fallback':'0.1.3','clean-game-promotions':'0.1.2'}
 app_version={'3.7.17-ow':'3.7.17-ow / multiver 29a43e6','3.7.24-ow':'3.7.24-ow / multiver 29a43e6','3.8.2-ow':'3.8.2-ow / game v2.23.26-2649'}[args.version]
-pack_version='0.2.0' if args.version=='3.8.2-ow' else '0.1.6'
-clean_description=('Experimental: hides shared launcher/status-window ads, news, featured servers, carousel, marketing links, radio upsells and promotional inbox rows. Centers the Home launch card and Friends panel in a bounded two-column layout. Clears layout alerts including service announcements. Disables one Electron integrity fuse; this invalidates the executable signature and removes embedded ASAR validation. '
-    + ('Tested on copies only; live launchpad and Mission Control coverage remains unverified.' if args.version=='3.8.2-ow' else 'Both packs tested on copies; launchpad and Mission Control checked live on 3.7.24-ow. Full UI coverage remains unverified.'))
+pack_version='0.2.2' if args.version=='3.8.2-ow' else '0.1.6'
+if args.version=='3.8.2-ow':
+    clean_description=('Selling-only: hides the launcher video promotion and ad slots, the premium banner, promotional inbox notifications, the Styngr price link and external/promotion home feed entries. Navigation, server list, news, carousel, announcements and the normal Home layout stay stock. Disables one Electron integrity fuse; this invalidates the executable signature and removes embedded ASAR validation. Tested on copies only; launchpad and Mission Control coverage remains unverified.')
+else:
+    clean_description=('Experimental: hides shared launcher/status-window ads, news, featured servers, carousel, marketing links, radio upsells and promotional inbox rows. Centers the Home launch card and Friends panel in a bounded two-column layout. Clears layout alerts including service announcements. Disables one Electron integrity fuse; this invalidates the executable signature and removes embedded ASAR validation. Both packs tested on copies; launchpad and Mission Control checked live on 3.7.24-ow. Full UI coverage remains unverified.')
 updates_description=('Stops automatic launcher update checks at startup, on timers and after channel changes. Blocks server-requested launcher updates, including force-install requests'
     + ('; installation on app exit is already disabled outside macOS.' if args.version=='3.8.2-ow' else ', and disables installation on app exit.')
     + ' Manual Check for updates remains available; restore patches before updating Lunar. Requires Remove ads and promotions for its launcher archive compatibility change. Game/runtime downloads during Minecraft launch are separate and remain unchanged.')
@@ -235,10 +252,8 @@ pack=dict(schemaVersion=1,id='lunar-local-'+args.version.replace('.','-'),appId=
     dict(id='local-cosmetics',name='Local cosmetics',category='Game',version=versions['local-cosmetics'],status='ready',dependencies=['clean-launcher'],description='Experimental: local outfit/badge mutations, inspected outgoing cosmetic push suppressed, and built-in cloth cloak physics available through Locker. Select Local Outfit, Equip a cloak, and enable Cloth Cloak beneath the character preview. Cloth settings save locally; Render Cloth Cloaks must be enabled in Lunar cosmetic settings. Requires account/default outfit/catalog assets. Unequip online cosmetics BEFORE applying; saved online outfits can remain visible to others. Login/assets use the network; emotes/sprays are outside scope and favorites are not persisted. Restore before game updates. Multiplayer privacy remains unverified.',operations=cosmetic_ops),
     dict(id='disable-auto-updates',name='Disable automatic updates',category='Launcher',version=versions['disable-auto-updates'],status='ready',dependencies=['clean-launcher'],description=updates_description,operations=update_ops),
     dict(id='bootstrap-download-fallback',name='Faster bootstrap download fallback',category='Game',version=versions['bootstrap-download-fallback'],status='ready',dependencies=['clean-launcher'],description='Optional: limits connection establishment to 15 seconds and tries each existing Maven repository once. After a repository connection times out, skips that origin for subsequent Maven artifacts in the same JVM, avoiding repeated 15-second waits on cold-cache launches such as 26.3. A fresh launch retries all origins. Keeps the 180-second request deadline, reachable repository order, cached archive checks and download validation. Single-URL retry behavior remains unchanged. Supports only the exact tested Genesis fingerprint. Restore before updating Lunar. Cannot recover a dependency unavailable from every remaining repository.',operations=startup_ops),
-    dict(id='clean-game-promotions',name='Remove in-game promotions',category='Game',version='0.1.0',status='ready',description='Experimental: hides main-menu Store/Discover buttons, news carousel, coin purchase control, Medal quests/rewards, promotional video and Discord reward cards, countdown, Wrapped card and partner radio widget. Removes the Locker shop/Purchase Lunar+ link and preview checkout/back-to-store controls. Keeps Singleplayer, Multiplayer, Locker/local outfits, theme selector, ordinary alerts and preview exit controls. Requires the exact inspected extracted UI bundle b6d39b2; changing UI builds or re-extracting the cache can remove the cleanup. No launcher/game/bootstrap verification bypass is added. Automated checks passed; live game testing is requested from the user.',operations=promotion_ops)
+    dict(id='clean-game-promotions',name='Remove in-game promotions',category='Game',version=versions['clean-game-promotions'],status='ready',description=('Experimental: hides main-menu Store/Discover buttons, news carousel, coin purchase control, Medal quests/rewards, promotional video and Discord reward cards, countdown, Wrapped card and partner radio widget. Removes the Locker shop/Purchase Lunar+ link and preview checkout/back-to-store controls. Keeps Singleplayer, Multiplayer, Locker/local outfits, theme selector, ordinary alerts and preview exit controls. Requires the exact inspected extracted UI bundle '+(ui_version[:7] if args.version=='3.8.2-ow' else 'b6d39b2')+'; changing UI builds or re-extracting the cache can remove the cleanup. No launcher/game/bootstrap verification bypass is added. Automated checks passed; live game testing is requested from the user.'),operations=promotion_ops)
 ])
-if args.version=='3.8.2-ow':
-    pack['patches']=[p for p in pack['patches'] if p['id']!='clean-game-promotions']
 args.output_dir.mkdir(parents=True,exist_ok=True)
 out=args.output_dir/('LunarClient-'+args.version+'.patchwork.json'); out.write_text(json.dumps(pack,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps({'file':str(out),'size':out.stat().st_size,'gameEntryEditCounts':[len(x.get('edits',[])) for x in jar_ops],'launcherEdits':len(clean_ops)-1,'gameSHA1':game_sha1}))

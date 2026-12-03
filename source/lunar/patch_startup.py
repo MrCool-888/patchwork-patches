@@ -4,12 +4,12 @@ import difflib
 import hashlib
 import struct
 
-GENESIS_SHA256 = '4162e271d4d405df233f50b6f10da2e5293e6aa544b70df430e98e490ecea3a2'
-GENESIS_SHA1 = '499f5e99b30bce484732b76798b8c680f62151ba'
+GENESIS_SHA256 = '5b44a8fd885c6d901a42c58337ca93bb72e944d979fcc3a54c12d2d3564ec1f0'
+GENESIS_SHA1 = '382f8aafb9fa2bdff92a83d7b02d13b950ab726c'
 PATCHED_GENESIS_SHA1 = '12ec07a090a9d071363d1884a958682cd00c7d91'
 ORIGIN_HELPER = 'local/lunar/BootstrapDownloads'
 HTTP_ENTRY = 'com/moonsworth/lunar/g/f/e.class'
-HTTP_SHA256 = '68e30b08c82259bf44c7d6247801e41fb0223c8de64f12dfb466720920fe06c9'
+HTTP_SHA256 = '074447dd3d03f13daeb0d4486be4c8924e415261c07cd3cc566314e63725c72f'
 
 
 def patch_http(data, class_file):

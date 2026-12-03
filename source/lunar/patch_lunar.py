@@ -14,13 +14,13 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {
     'app.asar': 'e4ca99d6c7f1f1f8ebc101669ecde360f8b54750cdd7544de658c98a172fd25f',
-    'lunar.jar': '1c9f0a82c9aa956af6b871673d3f617ccf08cdb92c43e9fe6718f1755874101b',
+    'lunar.jar': '195b3b91877da00bbc61a220a3b924aaf6e75d90e0bc768fd96d2e6ae945569c',
 }
 COSMETIC_MANAGER = 'com/moonsworth/lunar/client/u/h/i.class'
-COSMETIC_PUSH_METHOD = 'bOf'
+COSMETIC_PUSH_METHOD = 'bOe'
 CLOTH_MENU = 'com/moonsworth/lunar/client/ui/osr/g/a/e.class'
 CLOTH_CHECK = ('com/moonsworth/lunar/client/u/h/v', 'wd', '()Z')
-ORIGINAL_GAME_SHA1 = '4ab6792c7ec92f81c48346eac148f6a3560acb95'
+ORIGINAL_GAME_SHA1 = '78e9b11a1463e23f461ff4f4b73a96f63f80b73a'
 HELPER = 'local/lunar/LocalCosmetics'
 CALLBACK = 'Lcom/google/protobuf/RpcCallback;'
 
