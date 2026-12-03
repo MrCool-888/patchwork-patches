@@ -68,8 +68,12 @@ class ValidatePack
             if (args.Length == 4)
             {
                 var previous = PatchBundle.Parse(File.ReadAllText(args[3]));
-                var expected = new PatchEngine(Path.Combine(scratch, "startup-removal-history")).Preview(previous, Path.Combine(scratch, "original-target"), previous.Patches.Select(x => x.Id).Where(x => x != "bootstrap-download-fallback"));
-                Assert(withoutStartup.Files.Single(x => x.RelativePath.EndsWith("app.asar")).AfterHash == expected.Files.Single(x => x.RelativePath.EndsWith("app.asar")).AfterHash, "Removing startup patch did not recover the previous launcher without its bootstrap exception.");
+                var previousLauncher = previous.Patches.SelectMany(x => x.Operations).Any(x => x.File.EndsWith("app.asar"));
+                if (previousLauncher)
+                {
+                    var expected = new PatchEngine(Path.Combine(scratch, "startup-removal-history")).Preview(previous, Path.Combine(scratch, "original-target"), previous.Patches.Select(x => x.Id).Where(x => x != "bootstrap-download-fallback"));
+                    Assert(withoutStartup.Files.Single(x => x.RelativePath.EndsWith("app.asar")).AfterHash == expected.Files.Single(x => x.RelativePath.EndsWith("app.asar")).AfterHash, "Removing startup patch did not recover the previous launcher without its bootstrap exception.");
+                }
             }
             engine.Apply(withoutStartup);
             engine.Apply(engine.Preview(bundle, target, selected));
@@ -92,10 +96,12 @@ class ValidatePack
             }
             var isolatedEngine = new PatchEngine(Path.Combine(scratch, "promotions-only-history"));
             var isolatedPlan = isolatedEngine.Preview(bundle, cleanRoot, new[] { "clean-game-promotions" });
-            Assert(isolatedPlan.Files.Count == 1 && isolatedPlan.Files[0].AfterHash == ui.AfterHash, "Promotions-only selection changed unrelated files.");
+            var uiFiles = plan.Files.Where(x => x.RelativePath.Contains("/ui/")).Select(x => x.RelativePath).OrderBy(x => x).ToArray();
+            Assert(isolatedPlan.Files.Select(x => x.RelativePath).OrderBy(x => x).SequenceEqual(uiFiles), "Promotions-only selection changed unrelated files.");
+            foreach (var file in isolatedPlan.Files) Assert(file.AfterHash == plan.Files.Single(x => x.RelativePath == file.RelativePath).AfterHash, "Isolated promotions output differs.");
             var isolatedJournal = isolatedEngine.Apply(isolatedPlan); isolatedEngine.Restore(isolatedJournal);
-            Assert(PatchEngine.Hash(PatchEngine.Read(PatchEngine.Resolve(cleanRoot, ui.RelativePath))) == ui.BeforeHash, "Promotions-only restore mismatch.");
-            Console.WriteLine("PASS promotion deselection/reselection and independent one-file apply/restore.");
+            foreach (var file in isolatedPlan.Files) Assert(PatchEngine.Hash(PatchEngine.Read(PatchEngine.Resolve(cleanRoot, file.RelativePath))) == file.BeforeHash, "Promotions-only restore mismatch.");
+            Console.WriteLine("PASS promotion deselection/reselection and independent UI-only apply/restore.");
         }
         var remaining = selected.Where(x => x != "local-cosmetics").ToArray();
         var update = engine.Preview(bundle, target, remaining);
